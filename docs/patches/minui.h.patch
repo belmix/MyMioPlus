@@ -1,0 +1,9 @@
+--- a/common/minui.h
++++ b/common/minui.h
+@@ -10,6 +10,8 @@
+ #include "font.h"
+ #include "xk.h"
++#include "modules/module.h"
+ 
+ // ...
++#define MINUI_MODULES_ENABLED 1

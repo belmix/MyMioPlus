@@ -1,0 +1,13 @@
+--- a/makefile.miyoo
++++ b/makefile.miyoo
+@@ -30,6 +30,10 @@
+ SRCS := $(wildcard *.c) \
+     $(wildcard common/*.c) \
++    $(wildcard common/modules/*.c) \
++    $(wildcard common/modules/wifi/*.c) \
++    $(wildcard common/modules/ports/*.c) \
++    $(wildcard common/themes/*.c) \
+     ...
+ 
++# линковка секции minui_modules
++LDFLAGS += -Wl,--section-start=minui_modules=0x0

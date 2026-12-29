@@ -1,0 +1,15 @@
+--- a/common/main.c
++++ b/common/main.c
+@@ -20,6 +20,8 @@
+ int main(int argc, char **argv) {
+     screen_init();
++    atexit(module_deinit_all);
++    module_init_all();
+     ...
+     while (1) {
++        module_poll_all();       /* ~1 Гц: проверка времени */
++        module_frame_all();      /* каждый кадр */
+         ... рендер ...
++        if (module_key_all(code, pressed)) continue;  /* модуль перехватил */
+     }
+ }
